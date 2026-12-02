@@ -21,7 +21,18 @@ android { namespace="app.bildreise"; compileSdk=35
         buildConfigField("String", "MODEL_BUNDLE_SHA256", asBuildConfigString(modelBundleSha256.lowercase()))
         buildConfigField("String", "MODEL_BACKEND", "\"mobile-diffusion\"")
     }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
     buildFeatures { buildConfig = true }
+}
+
+kotlin {
+    jvmToolchain(17)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 dependencies {
